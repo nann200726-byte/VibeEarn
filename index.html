@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e1035" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="VibeEarn" />
+  <title>VibeEarn</title>
+
+  <!-- App Icon & Home Screen Logo -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+
+  <style>
+    :root {
+      --bg: #140c24;
+      --bg-grad: linear-gradient(160deg, #1d1038 0%, #130b24 48%, #0c182e 100%);
+      --card: rgba(39, 25, 69, 0.78);
+      --card-2: rgba(56, 37, 96, 0.72);
+      --text: #faf7ff;
+      --muted: #c4b5fd;
+      --accent: #ff3b7f;
+      --accent-2: #22d3ee;
+      --gold: #fbbf24;
+      --green: #34d399;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 5-Second Splash Screen */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top right, #4c1d95, #1b0f36 52%, #0d1b33 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .splash-icon-wrap {
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(255, 59, 127, 0.35), 0 0 0 2px rgba(34, 211, 238, 0.45);
+      background: #241442;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popIn 0.6s ease-out;
+    }
+
+    .splash-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.82); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .splash-logo {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #ff6b9d, var(--gold), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .splash-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    .splash-bar {
+      width: 220px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .splash-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent-2));
+      animation: fill5s 5s linear forwards;
+    }
+
+    @keyframes fill5s {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* Auth Screen */
+    #auth-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .auth-logo-small {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      margin: 0 auto 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(255, 59, 127, 0.25);
+    }
+
+    .auth-logo-small img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .auth-brand {
+      font-size: 1.9rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #ff6b9d, var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .auth-desc {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    .auth-box {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent-2);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #9333ea);
+      color: #fff;
+    }
+
+    .btn-google {
+      background: #ffffff;
+      color: #1e1035;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-gold {
+      background: linear-gradient(90deg, #f59e0b, var(--gold));
+      color: #1e1035;
+    }
+
+    .btn-save-home {
+      background: linear-gradient(90deg, #06b6d4, #6366f1);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+      width: auto;
+    }
+
+    .divider {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin: 14px 0;
+    }
+
+    /* Main App Layout */
+    #main-app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding-bottom: 84px;
+      min-height: 100vh;
+    }
+
+    /* Page 1 Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(29, 16, 56, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mini img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .feed-tabs {
+      display: flex;
+      gap: 12px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding-bottom: 4px;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .top-right-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .save-home-chip {
+      background: linear-gradient(90deg, #06b6d4, #6366f1);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .vip-badge {
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .vip-locked {
+      background: rgba(255, 59, 127, 0.2);
+      border-color: rgba(255, 59, 127, 0.5);
+      color: #ff9ebb;
+    }
+
+    .vip-active {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: var(--green);
+    }
+
+    .balance-pill {
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: var(--gold);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Wallet Deposit Box */
+    .wallet-deposit-box {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(34, 211, 238, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0 16px;
+    }
+
+    .pay-info-card {
+      background: rgba(20, 12, 36, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
+    .pay-row {
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+
+    .pay-row:last-child {
+      border-bottom: none;
+    }
+
+    .lock-banner {
+      background: rgba(255, 59, 127, 0.16);
+      border: 1px solid rgba(255, 59, 127, 0.4);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    /* Post Cards */
+    .feed-container {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .post-card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .post-header {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .user-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-sm {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+
+    .post-author {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .post-type-badge {
+      font-size: 0.72rem;
+      color: var(--accent-2);
+      background: rgba(34, 211, 238, 0.15);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .post-caption {
+      padding: 0 14px 10px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: #f3e8ff;
+    }
+
+    .media-box {
+      background: #120924;
+      width: 100%;
+      max-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .media-box img,
+    .media-box video {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+    }
+
+    .audio-box {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, #3b1d75, #1e113d);
+    }
+
+    .audio-box audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .post-footer {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn.liked {
+      border-color: var(--accent);
+      color: #ff85b0;
+      background: rgba(255, 59, 127, 0.18);
+    }
+
+    .comments-area {
+      padding: 10px 14px 14px;
+      background: rgba(15, 8, 30, 0.35);
+      border-top: 1px solid var(--border);
+    }
+
+    .comment-item {
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+      color: #e9d5ff;
+    }
+
+    .comment-item strong {
+      color: var(--accent-2);
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Page 2 & Page 3 */
+    .page-pad {
+      padding: 16px;
+    }
+
+    .create-card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .profile-mini-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .profile-top {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .profile-main-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-2);
+      background: var(--card-2);
+    }
+
+    .profile-name-display {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .profile-sub-display {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .edit-btns-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .grid-box {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .grid-box:active {
+      transform: scale(0.98);
+    }
+
+    .grid-box.selected {
+      border-color: var(--accent-2);
+      background: rgba(34, 211, 238, 0.14);
+    }
+
+    .grid-emoji {
+      font-size: 1.6rem;
+    }
+
+    .grid-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .detail-panel {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .stat-highlight {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 6px 0;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .task-row:last-child {
+      border-bottom: none;
+    }
+
+    .task-reward {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      background: rgba(29, 16, 56, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px 10px;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-btn.active {
+      color: #ff7aa8;
+    }
+
+    .plus-pill {
+      background: linear-gradient(90deg, var(--accent), #9333ea);
+      color: #fff;
+      width: 38px;
+      height: 28px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    /* Toast Message */
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #241347;
+      border: 1px solid var(--accent-2);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 1000;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      max-width: 90%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 5-Second Splash Screen -->
+  <div id="splash-screen">
+    <div class="splash-icon-wrap">
+      <img class="app-logo-img" src="./logo.png" alt="VibeEarn Logo" />
+    </div>
+    <div class="splash-logo">VibeEarn</div>
+    <div class="splash-sub">Post Anything • Watch &amp; Earn • Connect</div>
+    <div class="splash-bar">
+      <div class="splash-fill"></div>
+    </div>
+  </div>
+
+  <!-- 2. Login Screen -->
+  <div id="auth-screen" class="hidden">
+    <div class="auth-logo-small">
+      <img class="app-logo-img" src="./logo.png" alt="VibeEarn Logo" />
+    </div>
+    <div class="auth-brand">VibeEarn</div>
+    <p class="auth-desc" id="auth-desc">Sign in with your Phone Number or Google Account to start</p>
+
+    <div class="auth-box">
+      <div class="input-group">
+        <label id="lbl-phone" for="phone-input">Phone Number</label>
+        <input type="tel" id="phone-input" placeholder="+95 9xxxxxxxxx" />
+      </div>
+      <button class="btn btn-primary" id="btn-phone-login" onclick="loginWithPhone()">
+        Continue with Phone
+      </button>
+
+      <div class="divider">OR</div>
+
+      <div class="input-group">
+        <label id="lbl-google" for="google-input">Google Account Email</label>
+        <input type="email" id="google-input" placeholder="yourname@gmail.com" />
+      </div>
+      <button class="btn btn-google" id="btn-google-login" onclick="loginWithGoogle()">
+        Continue with Google
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- 3. Main App -->
+  <div id="main-app" class="hidden">
+
+    <!-- PAGE 1: For You & Me Feed -->
+    <section id="page-1">
+      <header class="top-bar">
+        <div class="brand-mini">
+          <img class="app-logo-img" src="./logo.png" alt="Logo" />
+          <div class="feed-tabs">
+            <button class="tab-btn active" id="tab-foryou" onclick="switchFeedTab('foryou')">For You</button>
+            <button class="tab-btn" id="tab-me" onclick="switchFeedTab('me')">Me</button>
+          </div>
+        </div>
+        <div class="top-right-group">
+          <button class="save-home-chip" id="btn-save-home-top" onclick="saveToHomeScreen()">📲 Save Home</button>
+          <button class="vip-badge vip-locked" id="top-vip-badge" onclick="openWalletPanel()">30K Lock</button>
+          <div class="balance-pill" id="top-balance">0 MMK</div>
+        </div>
+      </header>
+
+      <div class="feed-container" id="feed-list"></div>
+    </section>
+
+    <!-- PAGE 2: Post Creator + My Posts -->
+    <section id="page-2" class="page-pad hidden">
+      <div class="profile-mini-banner">
+        <img id="p2-avatar" class="avatar-sm" src="" alt="Avatar" />
+        <div style="flex:1;">
+          <div id="p2-name" style="font-weight:700; font-size:0.95rem;"></div>
+          <div id="p2-sub" style="font-size:0.78rem; color:var(--muted);"></div>
+        </div>
+        <button class="btn btn-save-home btn-sm" onclick="saveToHomeScreen()">📲 Save Home</button>
+      </div>
+
+      <div id="p2-lock-notice" class="lock-banner hidden">
+        <span>🔒 Deposit 30,000 MMK in Wallet first to post &amp; earn.</span>
+        <button class="btn btn-gold btn-sm" onclick="openWalletPanel()">Go Wallet</button>
+      </div>
+
+      <div class="create-card" id="create-post-box">
+        <div class="section-title">
+          <span id="p2-create-title">Create New Post</span>
+          <span id="p2-vib-status-tag" style="font-size:0.75rem; color:var(--gold);"></span>
+        </div>
+
+        <div class="input-group">
+          <label id="lbl-category" for="post-category">Category (TikTok / Cartoon / Song / Any)</label>
+          <select id="post-category">
+            <option value="TikTok">TikTok</option>
+            <option value="Cartoon">Cartoon</option>
+            <option value="Song">Song</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label id="lbl-caption" for="post-caption">Caption / Description</label>
+          <textarea id="post-caption" rows="2" placeholder="Write something..."></textarea>
+        </div>
+
+        <div class="input-group">
+          <label id="lbl-file" for="post-file">Upload Video, Image, Cartoon, or Song (Audio)</label>
+          <input type="file" id="post-file" accept="video/*,image/*,audio/*" />
+        </div>
+
+        <button class="btn btn-primary" id="btn-publish-post" onclick="createPost()">
+          + Publish Post
+        </button>
+      </div>
+
+      <div class="section-title">
+        <span id="p2-my-posts-title">My Posted Items</span>
+        <span id="p2-post-count" style="color:var(--muted); font-size:0.82rem;">0</span>
+      </div>
+      <div class="feed-container" style="padding:0;" id="p2-my-posts-list"></div>
+    </section>
+
+    <!-- PAGE 3: Profile, Name/Avatar Edit, Save to Home, 4 Grid Boxes -->
+    <section id="page-3" class="page-pad hidden">
+      <div class="profile-top">
+        <div class="profile-main-row">
+          <img id="p3-avatar" class="avatar-lg" src="" alt="Profile Photo" />
+          <div>
+            <div class="profile-name-display" id="p3-name">User</div>
+            <div class="profile-sub-display" id="p3-login-info"></div>
+            <div id="p3-trust-line" style="font-size:0.78rem; font-weight:700; margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <div class="edit-btns-row">
+          <button class="btn btn-secondary btn-sm" id="btn-edit-name" onclick="toggleNameEditor()">Change Name</button>
+          <label class="btn btn-secondary btn-sm" id="btn-edit-photo" for="avatar-file-input">Change Photo</label>
+          <input type="file" id="avatar-file-input" accept="image/*" class="hidden" onchange="changeAvatar(event)" />
+          <button class="btn btn-save-home btn-sm" id="btn-save-home-p3" onclick="saveToHomeScreen()">📲 Save to Home</button>
+        </div>
+
+        <div id="name-editor-box" class="hidden" style="margin-top:12px; display:flex; gap:8px;">
+          <input type="text" id="new-name-input" placeholder="Enter new name..." />
+          <button class="btn btn-primary btn-sm" onclick="saveNewName()">Save</button>
+        </div>
+      </div>
+
+      <!-- 4 Big Grid Boxes -->
+      <div class="grid-4">
+        <div class="grid-box selected" id="box-1" onclick="selectGridBox(1)">
+          <div class="grid-emoji">💰</div>
+          <div class="grid-label" id="box-1-label">Wallet &amp; Withdraw</div>
+        </div>
+
+        <div class="grid-box" id="box-2" onclick="selectGridBox(2)">
+          <div class="grid-emoji">🎯</div>
+          <div class="grid-label" id="box-2-label">Task</div>
+        </div>
+
+        <div class="grid-box" id="box-3" onclick="selectGridBox(3)">
+          <div class="grid-emoji">🌐</div>
+          <div class="grid-label" id="box-3-label">Language (MM)</div>
+        </div>
+
+        <div class="grid-box" id="box-4" onclick="selectGridBox(4)">
+          <div class="grid-emoji">📩</div>
+          <div class="grid-label" id="box-4-label">Contact Admin</div>
+        </div>
+      </div>
+
+      <!-- Dynamic Panel for Selected Grid Box -->
+      <div class="detail-panel" id="grid-detail-panel"></div>
+    </section>
+
+    <!-- Bottom Navigation (3 Pages) -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="nav-p1" onclick="switchMainPage(1)">
+        <span>🏠</span>
+        <span id="nav-label-1">Home</span>
+      </button>
+
+      <button class="nav-btn" id="nav-p2" onclick="switchMainPage(2)">
+        <span class="plus-pill">+</span>
+        <span id="nav-label-2">Post</span>
+      </button>
+
+      <button class="nav-btn" id="nav-p3" onclick="switchMainPage(3)">
+        <span>👤</span>
+        <span id="nav-label-3">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "vibe_earn_app_state_v6";
+    const VIB_DEPOSIT = 30000;
+    const BASE_WITHDRAW_TARGET = 100000;
+    const UNLOCKED_WITHDRAW_TARGET = BASE_WITHDRAW_TARGET + VIB_DEPOSIT; // 130,000 MMK
+    const ADMIN_TG = "@Thuzar26278";
+
+    const ADMIN_IDENTIFIERS = [
+      "@thuzar26278",
+      "thuzar26278",
+      "09967807114",
+      "09786724819",
+      "admin@vibeearn.app"
+    ];
+
+    const BUILTIN_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+        <rect width="256" height="256" rx="56" fill="#231247"/>
+        <circle cx="152" cy="128" r="56" fill="#22d3ee" opacity="0.9"/>
+        <circle cx="152" cy="128" r="42" fill="none" stroke="#ff3b7f" stroke-width="8"/>
+        <polygon points="74,78 74,178 156,128" fill="#231247" stroke="#ff3b7f" stroke-width="12" stroke-linejoin="round"/>
+        <polygon points="94,104 94,152 132,128" fill="#ff3b7f"/>
+      </svg>
+    `);
+
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+        <rect width="120" height="120" rx="60" fill="#372263"/>
+        <circle cx="60" cy="46" r="22" fill="#d8b4fe"/>
+        <path d="M22 106c6-20 22-30 38-30s32 10 38 30" fill="#d8b4fe"/>
+      </svg>
+    `);
+
+    const SAMPLE_MEDIA_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff3b7f"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="320" fill="#221242"/>
+        <circle cx="140" cy="160" r="70" fill="url(#g)" opacity="0.9"/>
+        <rect x="240" y="95" width="240" height="130" rx="20" fill="#351f63"/>
+        <text x="360" y="152" fill="#ffffff" font-size="24" font-family="sans-serif" text-anchor="middle" font-weight="bold">Cartoon &amp; Clips</text>
+        <text x="360" y="186" fill="#e9d5ff" font-size="15" font-family="sans-serif" text-anchor="middle">Watch posts &amp; earn 1,000 MMK</text>
+      </svg>
+    `);
+
+    document.querySelectorAll(".app-logo-img").forEach(img => {
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = BUILTIN_LOGO;
+      };
+    });
+
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    async function saveToHomeScreen() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === "accepted") {
+          showToast(state.lang === "my"
+            ? "ဖုန်းမှန်ပြင် (Home Screen) ပေါ် တင်ပြီးပါပြီ!"
+            : "Saved to your Home Screen!");
+          return;
+        }
+      }
+
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+      if (isStandalone) {
+        showToast(state.lang === "my"
+          ? "ဖုန်းမှန်ပြင် (Home Screen) ပေါ်မှာ တင်ထားပြီးသား ဖြစ်ပါသည်။"
+          : "Already running from Home Screen.");
+        return;
+      }
+
+      showToast(state.lang === "my"
+        ? "Browser ညာဘက်အပေါ် ⋮ (သို့မဟုတ် Share) မှ 'Add to Home screen' ကို နှိပ်ပြီး မှန်ပြင်ပေါ် တင်နိုင်ပါသည်။"
+        : "Tap browser menu ⋮ (or Share) -> 'Add to Home screen' to pin on your screen.");
+    }
+
+    const I18N = {
+      en: {
+        authDesc: "Sign in with your Phone Number or Google Account to start",
+        phoneLabel: "Phone Number",
+        phoneBtn: "Continue with Phone",
+        googleLabel: "Google Account Email",
+        googleBtn: "Continue with Google",
+        forYou: "For You",
+        me: "Me",
+        nav1: "Home",
+        nav2: "Post",
+        nav3: "Profile",
+        createTitle: "Create New Post",
+        categoryLabel: "Category (TikTok / Cartoon / Song / Any)",
+        captionLabel: "Caption / Description",
+        fileLabel: "Upload Video, Image, Cartoon, or Song",
+        publishBtn: "+ Publish Post",
+        myPostsTitle: "My Posted Items",
+        changeName: "Change Name",
+        changePhoto: "Change Photo",
+        saveHome: "📲 Save Home",
+        box1: "Wallet & Withdraw",
+        box2: "Task",
+        box3: "Myanmar Language",
+        box4: "Contact Admin",
+        claimView: "Claim Watch (+1,000)",
+        claimedView: "Watched (+1,000)",
+        commentPlaceholder: "Write a comment...",
+        send: "Send",
+        withdrawMinText: "Deposit 30,000 MMK in Wallet first to unlock posting, watching rewards & withdraw. Withdraw once balance reaches 130,000 MMK (100,000 + 30,000).",
+        withdrawSuccess: "Withdrawal request submitted via",
+        withdrawNeedDeposit: "Locked! Deposit 30,000 MMK in Wallet first before posting, watching rewards or withdrawing.",
+        withdrawNotEnough: "Balance must reach 130,000 MMK (100,000 + 30,000) to withdraw.",
+        dailyClaimed: "Daily check-in reward (+1,000 MMK) claimed!",
+        dailyAlready: "You already claimed today's 1,000 MMK check-in.",
+        postRewardToast: "Post published! +5,000 MMK task reward added.",
+        watchRewardToast: "Post viewed! +1,000 MMK reward added.",
+        lockedActionToast: "Locked! Deposit 30,000 MMK in Wallet first to unlock posting, watching rewards & withdraw."
+      },
+      my: {
+        authDesc: "အကောင့်ဖွင့်ရန် ဖုန်းနံပါတ် သို့မဟုတ် Google အကောင့်ဖြင့် ဝင်ပါ",
+        phoneLabel: "ဖုန်းနံပါတ်",
+        phoneBtn: "ဖုန်းနံပါတ်ဖြင့် ဝင်မည်",
+        googleLabel: "Google အကောင့် (Email)",
+        googleBtn: "Google ဖြင့် ဝင်မည်",
+        forYou: "For You",
+        me: "Me",
+        nav1: "ပင်မ",
+        nav2: "တင်ရန်",
+        nav3: "ပရိုဖိုင်",
+        createTitle: "Post အသစ်တင်ရန်",
+        categoryLabel: "အမျိုးအစား (TikTok / ကာတွန်း / သီချင်း / အခြား)",
+        captionLabel: "စာသား / ဖော်ပြချက်",
+        fileLabel: "ဗီဒီယို၊ ပုံ၊ ကာတွန်း သို့မဟုတ် သီချင်း ရွေးပါ",
+        publishBtn: "+ Post တင်မည်",
+        myPostsTitle: "ကိုယ်တင်ထားသော Post များ",
+        changeName: "နာမည်ပြောင်းရန်",
+        changePhoto: "ပုံပြောင်းရန်",
+        saveHome: "📲 မှန်ပြင် Save",
+        box1: "Wallet / ငွေထုတ်",
+        box2: "Task များ",
+        box3: "မြန်မာဘာသာ",
+        box4: "Admin ဆက်သွယ်ရန်",
+        claimView: "ကြည့်ရှုခ (+၁,၀၀၀) ယူမည်",
+        claimedView: "ကြည့်ပြီး (+၁,၀၀၀)",
+        commentPlaceholder: "Comment ရေးရန်...",
+        send: "ပို့မည်",
+        withdrawMinText: "Post တင်ရန်၊ ကြည့်ရှုခရယူရန် နှင့် ငွေထုတ်ရန် Wallet မှာ ၃၀,၀၀၀ ကျပ် အရင်သွင်းပါ။ ၁၃၀,၀၀၀ ကျပ် (၁၀၀,၀၀၀ + ၃၀,၀၀၀) ပြည့်မှ ငွေထုတ်လို့ရပါမည်။",
+        withdrawSuccess: "ငွေထုတ်တောင်းဆိုမှု တင်သွင်းပြီးပါပြီ - ",
+        withdrawNeedDeposit: "ပိတ်ထားပါသည်! ငွေမထုတ်နိုင်မီ Wallet ထဲမှာ ၃၀,၀၀၀ ကျပ် အရင်သွင်းပြီး Post/Task များ ပွင့်အောင်လုပ်ပါ။",
+        withdrawNotEnough: "၁၃၀,၀၀၀ ကျပ် (၁၀၀,၀၀၀ + ၃၀,၀၀၀) ပြည့်မှသာ ငွေထုတ်လို့ရပါမည်။",
+        dailyClaimed: "ယနေ့ အကောင့်ဝင်ဆုကြေး (+၁,၀၀၀ ကျပ်) ရရှိပါပြီ!",
+        dailyAlready: "ယနေ့အတွက် ၁,၀၀၀ ကျပ် ယူပြီးပါပြီ။",
+        postRewardToast: "Post တင်ပြီးပါပြီ! Task ဆုကြေး +၅,၀၀၀ ကျပ် ရရှိပါသည်။",
+        watchRewardToast: "ကြည့်ရှုမှုအတွက် +၁,၀၀၀ ကျပ် ရရှိပါသည်။",
+        lockedActionToast: "ပိတ်ထားပါသည်! Post တင်ရန်၊ ကြည့်ရှုခရရန်နှင့် ငွေထုတ်ရန် Wallet ထဲမှာ ၃၀,၀၀၀ ကျပ် အရင်သွင်းပါ။"
+      }
+    };
+
+    function isAdminAccount(loginValue, nameValue) {
+      const combined = `${loginValue || ""} ${nameValue || ""}`.toLowerCase();
+      return ADMIN_IDENTIFIERS.some(id => combined.includes(id));
+    }
+
+    function getDefaultState() {
+      return {
+        loggedIn: false,
+        lang: "en",
+        activeMainPage: 1,
+        activeFeedTab: "foryou",
+        activeGridBox: 1,
+        user: {
+          id: "u_self",
+          name: "My Account",
+          loginMethod: "",
+          loginValue: "",
+          avatar: DEFAULT_AVATAR,
+          balance: 0,
+          depositPaid30k: false,
+          depositTxCode: "",
+          lastDailyClaim: "",
+          claimedViewPosts: []
+        },
+        posts: [
+          {
+            id: "p_sample_1",
+            authorId: "u_other_1",
+            authorName: "Ko Min",
+            authorAvatar: DEFAULT_AVATAR,
+            category: "Cartoon",
+            caption: "Funny cartoon clip! Watch and enjoy.",
+            mediaType: "image",
+            mediaData: SAMPLE_MEDIA_IMG,
+            likes: 12,
+            likedByMe: false,
+            comments: [
+              { author: "Su Su", text: "So funny!" }
+            ]
+          },
+          {
+            id: "p_sample_2",
+            authorId: "u_other_2",
+            authorName: "Hnin Hnin",
+            authorAvatar: DEFAULT_AVATAR,
+            category: "Song",
+            caption: "Relaxing acoustic melody for evening chill.",
+            mediaType: "text",
+            mediaData: "",
+            likes: 8,
+            likedByMe: false,
+            comments: []
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed, user: { ...getDefaultState().user, ...(parsed.user || {}) } };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Storage full: try smaller video/audio file.");
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function formatMMK(num) {
+      return Number(num || 0).toLocaleString("en-US") + " MMK";
+    }
+
+    function t(key) {
+      return I18N[state.lang]?.[key] || I18N.en[key] || key;
+    }
+
+    function openWalletPanel() {
+      switchMainPage(3);
+      state.activeGridBox = 1;
+      saveState();
+      renderAll();
+    }
+
+    function applyLoginRoleDefaults(method, value) {
+      state.loggedIn = true;
+      state.user.loginMethod = method;
+      state.user.loginValue = value;
+
+      if (isAdminAccount(value, state.user.name)) {
+        if (!state.user.depositPaid30k) {
+          state.user.depositPaid30k = true;
+          state.user.depositTxCode = "ADMIN-30K";
+          state.user.balance = Math.max(state.user.balance, VIB_DEPOSIT);
+        }
+        if (state.user.name === "My Account") {
+          state.user.name = "Admin (@Thuzar26278)";
+        }
+      } else {
+        if (state.user.name === "My Account") {
+          state.user.name = method === "Google" ? value.split("@")[0] : value;
+        }
+      }
+    }
+
+    function pay30kInWallet() {
+      if (state.user.depositPaid30k) {
+        showToast(state.lang === "my" ? "၃၀,၀၀၀ ကျပ် သွင်းပြီးသား ဖြစ်ပါသည်။" : "30,000 MMK is already deposited.");
+        return;
+      }
+      const txInput = document.getElementById("wallet-tx-input");
+      const txCode = txInput ? txInput.value.trim() : "";
+      if (!txCode || txCode.length < 3) {
+        showToast(state.lang === "my"
+          ? "၃၀,၀၀၀ ကျပ် လွှဲပြီး Transaction ID / ဖြတ်ပိုင်းအမှတ် ရိုက်ထည့်ပါ။"
+          : "Enter your 30,000 MMK payment Transaction ID first.");
+        return;
+      }
+
+      state.user.depositPaid30k = true;
+      state.user.depositTxCode = txCode;
+      state.user.balance += VIB_DEPOSIT;
+      saveState();
+
+      showToast(state.lang === "my"
+        ? "၃၀,၀၀၀ ကျပ် ငွေသွင်းပြီးပါပြီ! Post တင်ခြင်း၊ ကြည့်ရှုခနှင့် ငွေထုတ်စနစ် ပွင့်သွားပါပြီ။"
+        : "30,000 MMK deposited! Posting, watch rewards & withdraw are now unlocked.");
+      renderAll();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => {
+        document.getElementById("splash-screen").classList.add("hidden");
+        if (state.loggedIn) {
+          enterMainApp();
+        } else {
+          applyTexts();
+          document.getElementById("auth-screen").classList.remove("hidden");
+        }
+      }, 5000);
+    });
+
+    function loginWithPhone() {
+      const phone = document.getElementById("phone-input").value.trim();
+      if (!phone || phone.length < 7) {
+        showToast(state.lang === "my" ? "မှန်ကန်သော ဖုန်းနံပါတ် ရိုက်ထည့်ပါ။" : "Please enter a valid phone number.");
+        return;
+      }
+      applyLoginRoleDefaults("Phone", phone);
+      saveState();
+      enterMainApp();
+    }
+
+    function loginWithGoogle() {
+      const email = document.getElementById("google-input").value.trim();
+      if (!email || !email.includes("@")) {
+        showToast(state.lang === "my" ? "Google Email မှန်ကန်စွာ ရိုက်ထည့်ပါ။" : "Please enter a valid Google email.");
+        return;
+      }
+      applyLoginRoleDefaults("Google", email);
+      saveState();
+      enterMainApp();
+    }
+
+    function enterMainApp() {
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("main-app").classList.remove("hidden");
+      applyTexts();
+      switchMainPage(state.activeMainPage || 1);
+      renderAll();
+    }
+
+    function applyTexts() {
+      document.getElementById("auth-desc").textContent = t("authDesc");
+      document.getElementById("lbl-phone").textContent = t("phoneLabel");
+      document.getElementById("btn-phone-login").textContent = t("phoneBtn");
+      document.getElementById("lbl-google").textContent = t("googleLabel");
+      document.getElementById("btn-google-login").textContent = t("googleBtn");
+
+      document.getElementById("tab-foryou").textContent = t("forYou");
+      document.getElementById("tab-me").textContent = t("me");
+      document.getElementById("btn-save-home-top").textContent = t("saveHome");
+      document.getElementById("btn-save-home-p3").textContent = t("saveHome");
+
+      document.getElementById("nav-label-1").textContent = t("nav1");
+      document.getElementById("nav-label-2").textContent = t("nav2");
+      document.getElementById("nav-label-3").textContent = t("nav3");
+
+      document.getElementById("p2-create-title").textContent = t("createTitle");
+      document.getElementById("lbl-category").textContent = t("categoryLabel");
+      document.getElementById("lbl-caption").textContent = t("captionLabel");
+      document.getElementById("lbl-file").textContent = t("fileLabel");
+      document.getElementById("btn-publish-post").textContent = t("publishBtn");
+      document.getElementById("p2-my-posts-title").textContent = t("myPostsTitle");
+
+      document.getElementById("btn-edit-name").textContent = t("changeName");
+      document.getElementById("btn-edit-photo").textContent = t("changePhoto");
+
+      document.getElementById("box-1-label").textContent = t("box1");
+      document.getElementById("box-2-label").textContent = t("box2");
+      document.getElementById("box-3-label").textContent = state.lang === "my" ? "English Language" : t("box3");
+      document.getElementById("box-4-label").textContent = t("box4");
+    }
+
+    function switchMainPage(pageNum) {
+      state.activeMainPage = pageNum;
+      saveState();
+
+      document.getElementById("page-1").classList.toggle("hidden", pageNum !== 1);
+      document.getElementById("page-2").classList.toggle("hidden", pageNum !== 2);
+      document.getElementById("page-3").classList.toggle("hidden", pageNum !== 3);
+
+      document.getElementById("nav-p1").classList.toggle("active", pageNum === 1);
+      document.getElementById("nav-p2").classList.toggle("active", pageNum === 2);
+      document.getElementById("nav-p3").classList.toggle("active", pageNum === 3);
+
+      renderAll();
+    }
+
+    function switchFeedTab(tab) {
+      state.activeFeedTab = tab;
+      saveState();
+      document.getElementById("tab-foryou").classList.toggle("active", tab === "foryou");
+      document.getElementById("tab-me").classList.toggle("active", tab === "me");
+      renderFeed();
+    }
+
+    function claimWatchReward(postId) {
+      if (!state.user.depositPaid30k) {
+        showToast(t("lockedActionToast"));
+        openWalletPanel();
+        return;
+      }
+      if (state.user.claimedViewPosts.includes(postId)) {
+        showToast(t("claimedView"));
+        return;
+      }
+      state.user.claimedViewPosts.push(postId);
+      state.user.balance += 1000;
+      saveState();
+      showToast(t("watchRewardToast"));
+      renderAll();
+    }
+
+    function toggleLike(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      post.likedByMe = !post.likedByMe;
+      post.likes += post.likedByMe ? 1 : -1;
+      saveState();
+      renderAll();
+    }
+
+    function addComment(event, postId) {
+      event.preventDefault();
+      const input = document.getElementById("comment-input-" + postId);
+      const text = input.value.trim();
+      if (!text) return;
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      post.comments.push({
+        author: state.user.name,
+        text
+      });
+      input.value = "";
+      saveState();
+      renderAll();
+    }
+
+    function renderPostCard(post, options = {}) {
+      const isMe = post.authorId === state.user.id;
+      const authorName = isMe ? state.user.name : post.authorName;
+      const authorAvatar = isMe ? state.user.avatar : (post.authorAvatar || DEFAULT_AVATAR);
+      const alreadyClaimed = state.user.claimedViewPosts.includes(post.id);
+
+      let mediaHtml = "";
+      if (post.mediaType === "video" && post.mediaData) {
+        mediaHtml = `<div class="media-box"><video src="${post.mediaData}" controls playsinline></video></div>`;
+      } else if (post.mediaType === "image" && post.mediaData) {
+        mediaHtml = `<div class="media-box"><img src="${post.mediaData}" alt="Post media" /></div>`;
+      } else if (post.mediaType === "audio" && post.mediaData) {
+        mediaHtml = `<div class="audio-box"><div style="font-weight:700;">🎵 ${post.category} Audio</div><audio src="${post.mediaData}" controls></audio></div>`;
+      }
+
+      const commentsHtml = (post.comments || []).map(c =>
+        `<div class="comment-item"><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</div>`
+      ).join("");
+
+      const watchBtnHtml = options.showWatchReward ? `
+        <button class="btn ${state.user.depositPaid30k ? "btn-secondary" : "btn-gold"} btn-sm" onclick="claimWatchReward('${post.id}')">
+          ${!state.user.depositPaid30k
+            ? "🔒 +1,000 (30K)"
+            : (alreadyClaimed ? "✅ " + t("claimedView") : "🪙 " + t("claimView"))}
+        </button>
+      ` : "";
+
+      return `
+        <article class="post-card">
+          <div class="post-header">
+            <div class="user-inline">
+              <img class="avatar-sm" src="${authorAvatar}" alt="User" />
+              <div class="post-author">${escapeHtml(authorName)}</div>
+            </div>
+            <span class="post-type-badge">${escapeHtml(post.category || "Post")}</span>
+          </div>
+          ${post.caption ? `<div class="post-caption">${escapeHtml(post.caption)}</div>` : ""}
+          ${mediaHtml}
+          <div class="post-footer">
+            <div class="action-row">
+              <button class="icon-btn ${post.likedByMe ? "liked" : ""}" onclick="toggleLike('${post.id}')">
+                ❤️ <span>${post.likes || 0}</span>
+              </button>
+              <span style="font-size:0.84rem; color:var(--muted);">💬 ${(post.comments || []).length}</span>
+            </div>
+            ${watchBtnHtml}
+          </div>
+          <div class="comments-area">
+            <div>${commentsHtml}</div>
+            <form class="comment-form" onsubmit="addComment(event, '${post.id}')">
+              <input type="text" id="comment-input-${post.id}" placeholder="${t("commentPlaceholder")}" />
+              <button type="submit" class="btn btn-secondary btn-sm">${t("send")}</button>
+            </form>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeed() {
+      const container = document.getElementById("feed-list");
+      const tab = state.activeFeedTab;
+
+      if (tab === "foryou") {
+        const others = state.posts.filter(p => p.authorId !== state.user.id);
+        const list = others.length ? others : state.posts;
+        const topLockBanner = !state.user.depositPaid30k
+          ? `<div class="lock-banner">
+               <span>${state.lang === "my"
+                 ? "🔒 ကြည့်ရှုခ (+၁,၀၀၀) ရယူရန် Wallet မှာ ၃၀,၀၀၀ ကျပ် အရင်သွင်းပါ။"
+                 : "🔒 Deposit 30,000 MMK in Wallet to unlock watch rewards (+1,000)."}</span>
+               <button class="btn btn-gold btn-sm" onclick="openWalletPanel()">${state.lang === "my" ? "သွင်းရန်" : "30K"}</button>
+             </div>`
+          : "";
+        container.innerHTML = topLockBanner + list.map(p => renderPostCard(p, { showWatchReward: true })).join("");
+      } else {
+        const mine = state.posts.filter(p => p.authorId === state.user.id);
+        if (!mine.length) {
+          container.innerHTML = `<div class="detail-panel" style="text-align:center; color:var(--muted);">
+            ${state.lang === "my" ? "သင်တင်ထားသော Post မရှိသေးပါ။ Wallet မှာ ၃၀,၀၀၀ သွင်းပြီး + ခလုတ်ကိုနှိပ်ပြီး တင်နိုင်ပါသည်။" : "No posts from you yet. Deposit 30,000 MMK in Wallet and tap + Post."}
+          </div>`;
+        } else {
+          container.innerHTML = mine.map(p => renderPostCard(p, { showWatchReward: false })).join("");
+        }
+      }
+    }
+
+    function createPost() {
+      if (!state.user.depositPaid30k) {
+        showToast(t("lockedActionToast"));
+        openWalletPanel();
+        return;
+      }
+
+      const category = document.getElementById("post-category").value;
+      const caption = document.getElementById("post-caption").value.trim();
+      const fileInput = document.getElementById("post-file");
+      const file = fileInput.files[0];
+
+      if (!caption && !file) {
+        showToast(state.lang === "my" ? "စာသား သို့မဟုတ် ဖိုင်တစ်ခုခု ထည့်ပါ။" : "Add a caption or select a file first.");
+        return;
+      }
+
+      const finalizePost = (mediaType, mediaData) => {
+        const newPost = {
+          id: "p_" + Date.now(),
+          authorId: state.user.id,
+          authorName: state.user.name,
+          authorAvatar: state.user.avatar,
+          category,
+          caption,
+          mediaType,
+          mediaData,
+          likes: 0,
+          likedByMe: false,
+          comments: []
+        };
+
+        state.posts.unshift(newPost);
+        state.user.balance += 5000;
+        saveState();
+
+        document.getElementById("post-caption").value = "";
+        fileInput.value = "";
+        showToast(t("postRewardToast"));
+        renderAll();
+      };
+
+      if (!file) {
+        finalizePost("text", "");
+        return;
+      }
+
+      let mediaType = "image";
+      if (file.type.startsWith("video/")) mediaType = "video";
+      else if (file.type.startsWith("audio/")) mediaType = "audio";
+      else if (file.type.startsWith("image/")) mediaType = "image";
+
+      const reader = new FileReader();
+      reader.onload = () => finalizePost(mediaType, reader.result);
+      reader.readAsDataURL(file);
+    }
+
+    function renderMyPostsPage2() {
+      const statusTag = document.getElementById("p2-vib-status-tag");
+      const lockNotice = document.getElementById("p2-lock-notice");
+      const createBox = document.getElementById("create-post-box");
+
+      if (state.user.depositPaid30k) {
+        statusTag.style.color = "var(--green)";
+        statusTag.textContent = state.lang === "my" ? "✅ ၃၀,၀၀၀ ပွင့်ပြီး" : "✅ 30,000 Unlocked";
+        lockNotice.classList.add("hidden");
+        createBox.style.opacity = "1";
+      } else {
+        statusTag.style.color = "#ff9ebb";
+        statusTag.textContent = state.lang === "my" ? "🔒 ပိတ်ထားသည် (၃၀,၀၀၀ သွင်းရန်)" : "🔒 Locked (Needs 30,000)";
+        lockNotice.classList.remove("hidden");
+        createBox.style.opacity = "0.65";
+      }
+
+      const mine = state.posts.filter(p => p.authorId === state.user.id);
+      document.getElementById("p2-post-count").textContent = String(mine.length);
+      document.getElementById("p2-my-posts-list").innerHTML = mine.length
+        ? mine.map(p => renderPostCard(p, { showWatchReward: false })).join("")
+        : `<div style="color:var(--muted); font-size:0.88rem;">${state.lang === "my" ? "Post မရှိသေးပါ။" : "No posts yet."}</div>`;
+    }
+
+    function toggleNameEditor() {
+      const box = document.getElementById("name-editor-box");
+      const input = document.getElementById("new-name-input");
+      box.classList.toggle("hidden");
+      input.value = state.user.name;
+      input.focus();
+    }
+
+    function saveNewName() {
+      const val = document.getElementById("new-name-input").value.trim();
+      if (!val) return;
+      state.user.name = val;
+      saveState();
+      document.getElementById("name-editor-box").classList.add("hidden");
+      showToast(state.lang === "my" ? "နာမည်ပြောင်းပြီးပါပြီ။" : "Name updated!");
+      renderAll();
+    }
+
+    function changeAvatar(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.user.avatar = reader.result;
+        saveState();
+        showToast(state.lang === "my" ? "ပရိုဖိုင်ပုံ ပြောင်းပြီးပါပြီ။" : "Profile photo updated!");
+        renderAll();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function selectGridBox(num) {
+      if (num === 3) {
+        state.lang = state.lang === "en" ? "my" : "en";
+        state.activeGridBox = 3;
+        saveState();
+        applyTexts();
+        renderAll();
+        return;
+      }
+
+      state.activeGridBox = num;
+      saveState();
+      renderAll();
+    }
+
+    function renderGridPanel() {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById("box-" + i).classList.toggle("selected", state.activeGridBox === i);
+      }
+
+      const panel = document.getElementById("grid-detail-panel");
+      const box = state.activeGridBox;
+
+      if (box === 1) {
+        const depositStatusBanner = state.user.depositPaid30k
+          ? `<div style="background:rgba(52,211,153,0.16); border:1px solid rgba(52,211,153,0.4); color:var(--green); padding:10px 12px; border-radius:12px; font-size:0.84rem; margin-bottom:12px;">
+               ${state.lang === "my"
+                 ? `✅ ၃၀,၀၀၀ ကျပ် ငွေသွင်းပြီးပါပြီ (${escapeHtml(state.user.depositTxCode)}) — Post၊ Task နှင့် Withdraw ပွင့်ထားပါသည်။`
+                 : `✅ 30,000 MMK Deposited (${escapeHtml(state.user.depositTxCode)}) — Posting, Tasks & Withdraw unlocked.`}
+             </div>`
+          : `<div class="wallet-deposit-box">
+               <div style="font-weight:800; color:var(--gold); font-size:0.95rem;">
+                 ${state.lang === "my" ? "💳 ၃၀,၀၀၀ ကျပ် ငွေသွင်းရန် (Post၊ Task နှင့် ငွေထုတ် ပွင့်ရန်)" : "💳 Deposit 30,000 MMK (Unlock Post, Task & Withdraw)"}
+               </div>
+               <div class="pay-info-card">
+                 <div class="pay-row"><strong>Amount:</strong> 30,000 MMK</div>
+                 <div class="pay-row"><strong>KPay:</strong> 09967807114 — <strong>Ma Myint Win</strong></div>
+                 <div class="pay-row"><strong>Wave:</strong> 09786724819 — <strong>Than Naing Oo</strong></div>
+               </div>
+               <div class="input-group">
+                 <label for="wallet-tx-input">${state.lang === "my" ? "Transaction ID / ဖြတ်ပိုင်းအမှတ်" : "Transaction ID"}</label>
+                 <input type="text" id="wallet-tx-input" placeholder="e.g. TX123456" />
+               </div>
+               <button class="btn btn-gold" onclick="pay30kInWallet()">
+                 ${state.lang === "my" ? "၃၀,၀၀၀ ကျပ် သွင်းပြီးပြီ (အတည်ပြုမည်)" : "Confirm 30,000 MMK Deposit"}
+               </button>
+             </div>`;
+
+        panel.innerHTML = `
+          <div style="font-weight:700; font-size:1rem;">${state.lang === "my" ? "Wallet လက်ကျန်ငွေ" : "Wallet Balance"}</div>
+          <div class="stat-highlight">${formatMMK(state.user.balance)}</div>
+          <p style="color:var(--muted); font-size:0.84rem; margin-bottom:10px;">${t("withdrawMinText")}</p>
+
+          ${depositStatusBanner}
+
+          <div class="input-group">
+            <label>${state.lang === "my" ? "ငွေထုတ်မည့် ဝန်ဆောင်မှု (Wave / KPay)" : "Payment Method (Wave / KPay)"}</label>
+            <select id="withdraw-method">
+              <option value="Wave">Wave (09786724819 - Than Naing Oo)</option>
+              <option value="KPay">KPay (09967807114 - Ma Myint Win)</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>${state.lang === "my" ? "ငွေလက်ခံမည့် ဖုန်းနံပါတ်" : "Account Phone Number"}</label>
+            <input type="tel" id="withdraw-phone" placeholder="09xxxxxxxxx" />
+          </div>
+
+          <button class="btn ${state.user.depositPaid30k ? "btn-primary" : "btn-secondary"}" onclick="submitWithdraw()">
+            ${state.user.depositPaid30k
+              ? (state.lang === "my" ? "ငွေထုတ်မည် (၁၃၀,၀၀၀ ကျပ် ပြည့်မှ)" : "Withdraw (Min 130,000 MMK)")
+              : (state.lang === "my" ? "🔒 ငွေထုတ်ရန် ၃၀,၀၀၀ အရင်သွင်းပါ" : "🔒 Deposit 30,000 MMK First to Withdraw")}
+          </button>
+        `;
+      } else if (box === 2) {
+        const todayKey = new Date().toISOString().slice(0, 10);
+        const claimedToday = state.user.lastDailyClaim === todayKey;
+
+        panel.innerHTML = `
+          <div style="font-weight:700; font-size:1rem; margin-bottom:6px;">
+            ${state.lang === "my" ? "နေ့စဉ် Task ဆုကြေးများ" : "Daily & Activity Tasks"}
+          </div>
+          ${!state.user.depositPaid30k ? `
+            <div style="color:#ff9ebb; font-size:0.84rem; margin-bottom:10px;">
+              ${state.lang === "my" ? "🔒 Task ဆုကြေးများ ပိတ်ထားပါသည်။ Wallet ထဲမှာ ၃၀,၀၀၀ ကျပ် အရင်သွင်းပါ။" : "🔒 Tasks locked! Deposit 30,000 MMK in Wallet first."}
+            </div>
+          ` : ""}
+
+          <div class="task-row">
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">${state.lang === "my" ? "Post ၁ ခု တင်လျှင်" : "Create 1 Post"}</div>
+              <div class="task-reward">+5,000 MMK</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="switchMainPage(2)">
+              ${state.lang === "my" ? "တင်ရန်" : "Go Post"}
+            </button>
+          </div>
+
+          <div class="task-row">
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">${state.lang === "my" ? "သူများ Post ၁ ခု ကြည့်လျှင်" : "Watch 1 Other Post"}</div>
+              <div class="task-reward">+1,000 MMK</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="switchMainPage(1)">
+              ${state.lang === "my" ? "ကြည့်ရန်" : "Watch"}
+            </button>
+          </div>
+
+          <div class="task-row">
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">${state.lang === "my" ? "တစ်နေ့တစ်ခါ အကောင့်ဝင်လျှင်" : "Daily Login Reward"}</div>
+              <div class="task-reward">+1,000 MMK / day</div>
+            </div>
+            <button class="btn ${state.user.depositPaid30k ? "btn-primary" : "btn-secondary"} btn-sm" onclick="claimDailyReward()">
+              ${!state.user.depositPaid30k
+                ? (state.lang === "my" ? "ပိတ်ထားသည်" : "Locked")
+                : (claimedToday ? (state.lang === "my" ? "ယူပြီးပြီ" : "Claimed") : (state.lang === "my" ? "ရယူမည်" : "Claim"))}
+            </button>
+          </div>
+        `;
+      } else if (box === 3) {
+        panel.innerHTML = `
+          <div style="font-weight:700; font-size:1rem; margin-bottom:6px;">
+            ${state.lang === "my" ? "ဘာသာစကား ပြောင်းလဲထားပါသည်" : "Language Switcher"}
+          </div>
+          <p style="color:var(--muted); font-size:0.88rem;">
+            ${state.lang === "my"
+              ? "လက်ရှိ မြန်မာဘာသာဖြင့် အသုံးပြုနေပါသည်။ အင်္ဂလိပ်ဘာသာသို့ ပြန်ပြောင်းလိုပါက ဤခလုတ်ကို ထပ်နှိပ်ပါ။"
+              : "Tap the Myanmar Language button again to switch between English and Myanmar."}
+          </p>
+        `;
+      } else if (box === 4) {
+        panel.innerHTML = `
+          <div style="font-weight:700; font-size:1rem; margin-bottom:8px;">
+            ${state.lang === "my" ? "Admin ကို ဆက်သွယ်ရန်" : "Contact Admin"}
+          </div>
+          <p style="font-size:0.95rem; margin-bottom:12px;">
+            Telegram: <strong style="color:var(--accent-2);">${ADMIN_TG}</strong>
+          </p>
+          <a class="btn btn-primary" href="https://t.me/Thuzar26278" target="_blank" rel="noopener noreferrer">
+            Open Telegram (${ADMIN_TG})
+          </a>
+        `;
+      }
+    }
+
+    function claimDailyReward() {
+      if (!state.user.depositPaid30k) {
+        showToast(t("lockedActionToast"));
+        openWalletPanel();
+        return;
+      }
+      const todayKey = new Date().toISOString().slice(0, 10);
+      if (state.user.lastDailyClaim === todayKey) {
+        showToast(t("dailyAlready"));
+        return;
+      }
+      state.user.lastDailyClaim = todayKey;
+      state.user.balance += 1000;
+      saveState();
+      showToast(t("dailyClaimed"));
+      renderAll();
+    }
+
+    function submitWithdraw() {
+      if (!state.user.depositPaid30k) {
+        showToast(t("withdrawNeedDeposit"));
+        return;
+      }
+      const method = document.getElementById("withdraw-method").value;
+      const phone = document.getElementById("withdraw-phone").value.trim();
+
+      if (state.user.balance < UNLOCKED_WITHDRAW_TARGET) {
+        showToast(t("withdrawNotEnough"));
+        return;
+      }
+      if (!phone || phone.length < 7) {
+        showToast(state.lang === "my" ? "ငွေလက်ခံမည့် ဖုန်းနံပါတ် ထည့်ပါ။" : "Enter your Wave/KPay phone number.");
+        return;
+      }
+
+      const amount = state.user.balance;
+      state.user.balance = 0;
+      saveState();
+      showToast(`${t("withdrawSuccess")} ${method} (${formatMMK(amount)})`);
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById("top-balance").textContent = formatMMK(state.user.balance);
+
+      const badge = document.getElementById("top-vip-badge");
+      if (state.user.depositPaid30k) {
+        badge.textContent = "30K ✓";
+        badge.className = "vip-badge vip-active";
+      } else {
+        badge.textContent = "30K Lock";
+        badge.className = "vip-badge vip-locked";
+      }
+
+      document.getElementById("p2-avatar").src = state.user.avatar || DEFAULT_AVATAR;
+      document.getElementById("p2-name").textContent = state.user.name;
+      document.getElementById("p2-sub").textContent = `${state.user.loginMethod}: ${state.user.loginValue}`;
+
+      document.getElementById("p3-avatar").src = state.user.avatar || DEFAULT_AVATAR;
+      document.getElementById("p3-name").textContent = state.user.name;
+      document.getElementById("p3-login-info").textContent = `${state.user.loginMethod} • ${state.user.loginValue}`;
+
+      const trustLine = document.getElementById("p3-trust-line");
+      if (state.user.depositPaid30k) {
+        trustLine.style.color = "var(--green)";
+        trustLine.textContent = state.lang === "my" ? "🛡️ Trust Verified (30,000 MMK)" : "🛡️ Trust Verified (30,000 MMK)";
+      } else {
+        trustLine.style.color = "#ff9ebb";
+        trustLine.textContent = state.lang === "my" ? "🔒 Trust Locked (Wallet မှာ ၃၀,၀၀၀ မသွင်းရသေးပါ)" : "🔒 Trust Locked (30,000 MMK Required in Wallet)";
+      }
+
+      renderFeed();
+      renderMyPostsPage2();
+      renderGridPanel();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
